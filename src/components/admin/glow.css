@@ -1,0 +1,95 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   DURÁN · Centro de Mando — Capa de efectos "Quantum Premium"
+   Glow, partículas, bordes neón y gradientes animados. Todo CSS puro,
+   sin dependencias. Las clases se aplican a cards/secciones del admin.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ─── Pulse de brillo en cards ─────────────────────────────────────────── */
+.glow-card {
+  position: relative;
+  animation: glow-pulse 4s ease-in-out infinite;
+}
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 8px var(--glow-color, rgba(59, 130, 246, 0.25)), 0 0 18px var(--glow-color, rgba(59, 130, 246, 0.10)); }
+  50%      { box-shadow: 0 0 18px var(--glow-color, rgba(59, 130, 246, 0.45)), 0 0 40px var(--glow-color, rgba(59, 130, 246, 0.20)); }
+}
+
+/* ─── Fondo con partículas flotantes (pseudo-elementos CSS) ────────────── */
+.particle-bg { position: relative; overflow: hidden; }
+.particle-bg::before,
+.particle-bg::after {
+  content: '';
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 1;
+}
+.particle-bg::before {
+  width: 3px; height: 3px; left: 12%; bottom: -6px;
+  background: rgba(96, 165, 250, 0.9);
+  box-shadow: 0 0 6px 1px rgba(96, 165, 250, 0.8);
+  animation: float-particle 6s linear infinite;
+}
+.particle-bg::after {
+  width: 2px; height: 2px; right: 18%; bottom: -8px;
+  background: rgba(52, 211, 153, 0.9);
+  box-shadow: 0 0 5px 1px rgba(52, 211, 153, 0.7);
+  animation: float-particle 8s linear 2s infinite;
+}
+@keyframes float-particle {
+  0%   { opacity: 0; transform: translateY(0) translateX(0) scale(0); }
+  15%  { opacity: 1; transform: translateY(-12px) translateX(4px) scale(1); }
+  100% { opacity: 0; transform: translateY(-70px) translateX(-10px) scale(0.4); }
+}
+
+/* ─── Borde neón animado (gradiente que recorre el perímetro) ───────────── */
+.neon-border {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--panel-bg, rgba(15, 23, 42, 0.85)), var(--panel-bg, rgba(15, 23, 42, 0.85))) padding-box,
+    linear-gradient(115deg, rgba(59,130,246,.7), rgba(168,85,247,.55), rgba(52,211,153,.6), rgba(59,130,246,.7)) border-box;
+  background-size: 100% 100%, 250% 250%;
+  animation: border-sweep 7s linear infinite;
+}
+@keyframes border-sweep {
+  0%   { background-position: 0% 0%, 0% 50%; }
+  100% { background-position: 0% 0%, 250% 50%; }
+}
+
+/* ─── Gradiente animado para barras/donas (SVG stops con var(--g1)/--g2) ─ */
+.animated-gradient stop { animation: gradient-shift 4s ease-in-out infinite; }
+@keyframes gradient-shift {
+  0%, 100% { stop-color: var(--g1, #3b82f6); }
+  50%      { stop-color: var(--g2, #8b5cf6); }
+}
+
+/* ─── Trail de luz para líneas de tendencia ─────────────────────────────── */
+.trail-glow { animation: trail-breathe 2.5s ease-in-out infinite; }
+@keyframes trail-breathe {
+  0%, 100% { opacity: 0.45; }
+  50%      { opacity: 1; }
+}
+
+/* ─── Spin lento decorativo (anillo exterior de medidores) ──────────────── */
+.spin-slow { animation: spin-slow 14s linear infinite; transform-origin: center; }
+@keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* ─── Shine: rayo de luz que cruza un elemento al entrar (barra #1) ─────── */
+.shine-sweep { position: relative; overflow: hidden; }
+.shine-sweep::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.35) 50%, transparent 60%);
+  transform: translateX(-120%);
+  animation: shine-cross 1.4s 0.6s ease forwards;
+}
+@keyframes shine-cross { to { transform: translateX(120%); } }
+
+/* ─── Respetar preferencia de reducir movimiento ────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .glow-card, .neon-border, .animated-gradient, .trail-glow,
+  .spin-slow, .particle-bg::before, .particle-bg::after {
+    animation: none !important;
+  }
+  .shine-sweep::after { animation: none !important; display: none; }
+}

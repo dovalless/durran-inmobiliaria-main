@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+coverage/
+package-lock.json
+bun.lock
+*.log
+.env*
+!*.env.example
+catalog-test.json
+supabase-schema.sql

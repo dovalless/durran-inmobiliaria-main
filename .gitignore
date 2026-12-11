@@ -1,0 +1,14 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+.aider*
+
+# Binarios grandes y assets sueltos que no deberían estar en git (LFS o fuera)
+ffmpeg.exe
+5134353053132721348-removebg-preview copy.png
+5134353053132721349-removebg-preview.png

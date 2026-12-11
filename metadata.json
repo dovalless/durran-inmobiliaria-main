@@ -1,0 +1,8 @@
+{
+  "name": "Remix: DURÁN - Inmobiliaria \u0026 Arquitectura Residencial",
+  "description": "Plataforma oficial de DURÁN Inmobiliaria. Catálogo de obras, cotizador interactivo y buscador por IA Gemini para tu hogar ideal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
